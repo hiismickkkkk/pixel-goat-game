@@ -1,0 +1,75 @@
+body {
+    background-color: #f7f7f7;
+    font-family: 'Courier New', Courier, monospace; /* 採用復古等寬字體 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    text-align: center;
+    position: relative;
+}
+
+canvas {
+    /* 1. 移除原本的 background-color: #ffffff，改用組合背景 */
+    /* 💡 魔法核心：用一層 60% 透明的白底，壓在背景圖上方，圖片視覺上就會變成 40% 的超淡透明度！ */
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.4)), 
+                url('../images/background.png'); /* 👈 註：請根據你 VS Code 內實際副檔名改為 .jpg 或 .png */
+    
+    background-size: auto 100%; /* 讓背景高度填滿畫布 */
+    border-bottom: 4px solid #333333;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    
+    /* 2. 之前設定的放大尺寸 */
+    width: 1120px;  
+    height: 420px;  
+    
+    /* 3. 讓縮放時的像素邊緣保持銳利 */
+    image-rendering: pixelated; 
+    image-rendering: crisp-edges;
+
+    /* 4. 👈【新增】啟動 CSS 的無限捲動動畫（改由 CSS 負責跑馬燈） */
+    animation: scrollBg 25s linear infinite;
+}
+
+/* 5. 👈【新增】定義背景無限向左捲動的動畫軌跡 */
+@keyframes scrollBg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: -1120px 0; /* 這裡的數字剛好等於畫布的 width 寬度 */
+    }
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#gameOverScreen {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 40px;
+    border: 3px solid #333;
+}

@@ -1,1 +1,1 @@
-# pixel-goat-game
+# dino_game
